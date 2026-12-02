@@ -92,3 +92,13 @@ function formatTrainingPlanBadge(string $planType, float $feeAmount = 0, string 
     };
     return $payBadge;
 }
+
+if (!function_exists('displayFlash')) {
+    function displayFlash(): string {
+        $flash = getFlash();
+        if (!$flash) return '';
+        $type = e($flash['type'] ?? 'info');
+        $msg = e($flash['message'] ?? '');
+        return '<div class="alert alert-' . $type . ' alert-dismissible fade show small mb-3" role="alert">' . $msg . '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    }
+}

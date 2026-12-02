@@ -698,7 +698,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '* { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } ' +
             'html { margin: 0 !important; padding: 0 !important; background: #ffffff !important; } ' +
             'body { background: #ffffff !important; color: #0f172a !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; padding: 0 !important; margin: 0 !important; font-size: 13px; line-height: 1.5; width: 210mm; } ' +
-            '.a4-sheet { width: 100%; min-height: 297mm; border: 2px solid #092B50; border-top: 8px solid #092B50; padding: 10mm 12mm; display: flex; flex-direction: column; background: #ffffff; } ' +
+            '.a4-sheet { width: 100%; min-height: 297mm; border: none; padding: 10mm 12mm; display: flex; flex-direction: column; background: #ffffff; } ' +
             '.a4-sheet > .row:last-child { margin-top: auto !important; padding-top: 24px !important; border-top: 1px solid #e2e8f0; } ' +
             '.badge { display: inline-block; padding: 0.35em 0.65em; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 0.375rem; } ' +
             '.bg-primary { background-color: #092B50 !important; color: #ffffff !important; } ' +
@@ -752,7 +752,7 @@ document.addEventListener('DOMContentLoaded', function() {
         wrapper.style.margin = '0';
         wrapper.style.boxSizing = 'border-box';
         wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-        wrapper.innerHTML = '<div style="width: 100%; min-height: 1122px; border: 2px solid #092B50; border-top: 8px solid #092B50; padding: 34px 38px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff;">' + printableArea.innerHTML + '</div>';
+        wrapper.innerHTML = '<div style="width: 100%; min-height: 1122px; border: none; padding: 34px 38px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff;">' + printableArea.innerHTML + '</div>';
 
         const sheet = wrapper.firstElementChild;
         if (sheet && sheet.lastElementChild) {
