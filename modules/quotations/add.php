@@ -741,12 +741,9 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.disabled = true;
         }
 
-        // Create an un-scrolled A4 wrapper (794px x 1122px) to cover full A4 page with minimal margins
+        // Create an unattached A4 container (794px x 1122px) so html2pdf mounts & captures it at (0,0) without off-screen blanking
         const wrapper = document.createElement('div');
         wrapper.id = 'cleanPdfExportWrapper';
-        wrapper.style.position = 'fixed';
-        wrapper.style.top = '0';
-        wrapper.style.left = '-9999px';
         wrapper.style.width = '794px';
         wrapper.style.minHeight = '1122px';
         wrapper.style.backgroundColor = '#ffffff';
@@ -755,7 +752,6 @@ document.addEventListener('DOMContentLoaded', function() {
         wrapper.style.boxSizing = 'border-box';
         wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
         wrapper.innerHTML = '<div style="width: 100%; min-height: 1080px; border: 1px solid #cbd5e1; border-top: 5px solid #092B50; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff;">' + printableArea.innerHTML + '</div>';
-        document.body.appendChild(wrapper);
 
         const sheet = wrapper.firstElementChild;
         if (sheet && sheet.lastElementChild) {
@@ -787,7 +783,6 @@ document.addEventListener('DOMContentLoaded', function() {
             };
 
             html2pdf().set(opt).from(wrapper).save().then(function() {
-                wrapper.remove();
                 if (btn) {
                     btn.innerHTML = originalHtml;
                     btn.disabled = false;
@@ -795,7 +790,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }).catch(function(err) {
                 console.error('PDF generation error:', err);
-                wrapper.remove();
                 if (btn) {
                     btn.innerHTML = originalHtml;
                     btn.disabled = false;
@@ -804,7 +798,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 window.printQuotationPreview();
             });
         } else {
-            wrapper.remove();
             if (btn) {
                 btn.innerHTML = originalHtml;
                 btn.disabled = false;
