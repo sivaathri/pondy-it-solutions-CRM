@@ -377,11 +377,7 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
             <!-- Header Brand -->
             <div>
                 <div class="pits-cert-brand">
-                    <img src="<?= getBaseUrl() ?>assets/images/logo.png" alt="Pondy IT Solutions" onerror="this.style.display='none'">
-                    <div class="pits-cert-brand-text">
-                        <div class="main">PONDY</div>
-                        <div class="sub">IT SOLUTIONS</div>
-                    </div>
+                    <img src="<?= getBaseUrl() ?>assets/images/logo.png" alt="Pondy IT Solutions" style="height: 70px; width: auto;" onerror="this.style.display='none'">
                 </div>
 
                 <div class="pits-cert-title" id="certTitleDisplay"><?= e($certHeading) ?></div>
