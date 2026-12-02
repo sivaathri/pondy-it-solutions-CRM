@@ -112,7 +112,33 @@ $activeSub = $activeSub ?? '';
                 </ul>
             </li>
 
-            <!-- 10. Reports & Analytics -->
+            <!-- 10. Internship Management (With Submenu) -->
+            <li class="nav-item has-submenu <?= $activeMenu === 'internships' ? 'open' : '' ?>">
+                <a href="#" class="nav-link-custom <?= $activeMenu === 'internships' ? 'active' : '' ?>">
+                    <i data-lucide="graduation-cap" class="nav-icon"></i>
+                    <span>Internship Management</span>
+                    <i data-lucide="chevron-right" class="nav-dropdown-caret"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="<?= getBaseUrl() ?>modules/internships/index.php" class="submenu-link <?= $activeMenu === 'internships' && $activeSub === 'list' ? 'active' : '' ?>">Interns (Free & Paid)</a></li>
+                    <li><a href="<?= getBaseUrl() ?>modules/internships/certificate.php" class="submenu-link <?= $activeMenu === 'internships' && $activeSub === 'certificate' ? 'active' : '' ?>">Generate Certificate</a></li>
+                </ul>
+            </li>
+
+            <!-- 11. Course Management (With Submenu) -->
+            <li class="nav-item has-submenu <?= $activeMenu === 'courses' ? 'open' : '' ?>">
+                <a href="#" class="nav-link-custom <?= $activeMenu === 'courses' ? 'active' : '' ?>">
+                    <i data-lucide="book-open" class="nav-icon"></i>
+                    <span>Course Management</span>
+                    <i data-lucide="chevron-right" class="nav-dropdown-caret"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="<?= getBaseUrl() ?>modules/courses/index.php" class="submenu-link <?= $activeMenu === 'courses' && $activeSub === 'list' ? 'active' : '' ?>">Courses (Free & Paid)</a></li>
+                    <li><a href="<?= getBaseUrl() ?>modules/courses/certificate.php" class="submenu-link <?= $activeMenu === 'courses' && $activeSub === 'certificate' ? 'active' : '' ?>">Generate Certificate</a></li>
+                </ul>
+            </li>
+
+            <!-- 12. Reports & Analytics -->
             <li class="nav-item">
                 <a href="<?= getBaseUrl() ?>modules/reports/index.php" class="nav-link-custom <?= $activeMenu === 'reports' ? 'active' : '' ?>">
                     <i data-lucide="bar-chart-3" class="nav-icon"></i>
