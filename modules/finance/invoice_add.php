@@ -522,10 +522,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Client Info
             document.getElementById('previewClientCompany').textContent = clientCompany;
-            document.getElementById('previewClientContact').textContent = clientPerson ? ('Attn: ' + clientPerson) : '';
+            document.getElementById('previewClientContact').textContent = clientPerson ? ('Name: ' + clientPerson) : '';
             document.getElementById('previewClientAddress').textContent = [clientAddress, clientCity].filter(Boolean).join(', ') || 'Address not specified';
             document.getElementById('previewClientContactInfo').textContent = [clientPhone ? ('Ph: ' + clientPhone) : '', clientEmail ? ('Email: ' + clientEmail) : ''].filter(Boolean).join(' • ') || '';
-            document.getElementById('previewClientGst').textContent = clientGst ? ('GSTIN: ' + clientGst) : 'GSTIN: Not registered / Unregistered';
+            document.getElementById('previewClientGst').textContent = clientGst ? ('GSTIN: ' + clientGst) : 'GSTIN:   ';
 
             // Project & Summary
             const projectSelect = document.querySelector('select[name="project_id"]');

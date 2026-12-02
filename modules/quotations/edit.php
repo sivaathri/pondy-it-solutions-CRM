@@ -356,35 +356,35 @@ include __DIR__ . '/../../includes/header.php';
 
                 <!-- Line Items Table -->
                 <div class="mb-4">
-                    <table class="table quotation-preview-table mb-0" id="quotationPreviewTable" style="width: 100%; border-collapse: collapse; border: 1.5px solid #cbd5e1;">
+                    <table class="quotation-preview-table mb-0" id="quotationPreviewTable" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
                         <thead>
-                            <tr style="background-color: #092B50; color: #ffffff;">
-                                <th style="width: 6%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">#</th>
-                                <th style="width: 34%; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Module / Deliverable</th>
-                                <th style="width: 36%; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Scope & Description</th>
-                                <th style="width: 8%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Qty</th>
-                                <th style="width: 16%; text-align: right; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Amount (₹)</th>
+                            <tr>
+                                <th style="width: 6%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">#</th>
+                                <th style="width: 34%; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Module / Deliverable</th>
+                                <th style="width: 36%; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Scope & Description</th>
+                                <th style="width: 8%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Qty</th>
+                                <th style="width: 16%; text-align: right; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Amount (₹)</th>
                             </tr>
                         </thead>
                         <tbody id="previewItemsTbody">
                             <!-- Dynamic rows injected by JS -->
                         </tbody>
                         <tfoot>
-                            <tr style="background-color: #f8fafc;">
-                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">Subtotal:</td>
-                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;" id="previewSubtotal">₹0.00</td>
+                            <tr>
+                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #f8fafc; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">Subtotal:</td>
+                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;" id="previewSubtotal">₹0.00</td>
                             </tr>
-                            <tr id="previewDiscountRow" style="display: none; background-color: #fff1f2;">
-                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">Discount (<span id="previewDiscountPct">0</span>%):</td>
-                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;" id="previewDiscountAmt">-₹0.00</td>
+                            <tr id="previewDiscountRow" style="display: none;">
+                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #fff1f2; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">Discount (<span id="previewDiscountPct">0</span>%):</td>
+                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #fff1f2; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;" id="previewDiscountAmt">-₹0.00</td>
                             </tr>
-                            <tr style="background-color: #f8fafc;">
-                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">GST Tax (<span id="previewTaxPct">18</span>%):</td>
-                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;" id="previewTaxAmt">₹0.00</td>
+                            <tr>
+                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #f8fafc; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">GST Tax (<span id="previewTaxPct">18</span>%):</td>
+                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;" id="previewTaxAmt">₹0.00</td>
                             </tr>
-                            <tr style="background-color: #092B50; color: #ffffff;">
-                                <td colspan="4" style="text-align: right; padding: 10px 12px; font-weight: 800; border: 1px solid #092B50; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Grand Total:</td>
-                                <td style="text-align: right; padding: 10px 12px; font-weight: 800; border: 1px solid #092B50; font-size: 15px; color: #ffffff;" id="previewGrandTotal">₹0.00</td>
+                            <tr>
+                                <td colspan="4" style="text-align: right; padding: 10px 12px; font-weight: 800; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Grand Total:</td>
+                                <td style="text-align: right; padding: 10px 12px; font-weight: 800; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; font-size: 15px;" id="previewGrandTotal">₹0.00</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const contactInfo = [clientPhone ? ('Ph: ' + clientPhone) : '', clientEmail ? ('Email: ' + clientEmail) : ''].filter(Boolean).join(' • ');
             document.getElementById('previewClientContactInfo').textContent = contactInfo || '';
-            document.getElementById('previewClientGst').textContent = clientGst ? ('GSTIN: ' + clientGst) : 'GSTIN: Not registered / Unregistered';
+            document.getElementById('previewClientGst').textContent = clientGst ? ('GSTIN: ' + clientGst) : 'GSTIN:   ';
 
             // Project Info
             document.getElementById('previewProjectName').textContent = projectNameInput.value.trim();
@@ -682,18 +682,17 @@ document.addEventListener('DOMContentLoaded', function() {
             '<style>' +
             '@page { size: A4 portrait; margin: 0; } ' +
             '* { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } ' +
-            'html, body { background: #ffffff !important; color: #0f172a !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; padding: 12mm 15mm !important; margin: 0 !important; font-size: 13px; line-height: 1.5; } ' +
+            'html { margin: 0 !important; padding: 0 !important; background: #ffffff !important; } ' +
+            'body { background: #ffffff !important; color: #0f172a !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; padding: 6mm !important; margin: 0 !important; font-size: 13px; line-height: 1.5; width: 210mm; } ' +
+            '.a4-sheet { width: 100%; min-height: 284mm; border: 1px solid #cbd5e1; border-top: 5px solid #092B50; padding: 10mm 12mm; display: flex; flex-direction: column; background: #ffffff; } ' +
+            '.a4-sheet > .row:last-child { margin-top: auto !important; padding-top: 24px !important; border-top: 1px solid #e2e8f0; } ' +
             '.badge { display: inline-block; padding: 0.35em 0.65em; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 0.375rem; } ' +
             '.bg-primary { background-color: #092B50 !important; color: #ffffff !important; } ' +
             '.bg-light { background-color: #f8fafc !important; } ' +
-            '.table { width: 100%; margin-bottom: 1rem; vertical-align: middle; border-color: #dee2e6; } ' +
-            '.table-bordered { border: 1px solid #dee2e6; } ' +
-            '.table-bordered th, .table-bordered td { border: 1px solid #dee2e6; padding: 0.45rem 0.6rem; font-size: 0.85rem; } ' +
-            '.table-light { background-color: #f8fafc !important; } ' +
             'img { max-height: 50px; width: auto; } ' +
             '</style>' +
             '</head><body>' +
-            printableArea.innerHTML +
+            '<div class="a4-sheet">' + printableArea.innerHTML + '</div>' +
             '</body></html>'
         );
         doc.close();
@@ -728,20 +727,28 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.disabled = true;
         }
 
-        // Create an un-scrolled A4 wrapper (794px width) to completely eliminate top/bottom whitespace & cutoff
+        // Create an un-scrolled A4 wrapper (794px x 1122px) to cover full A4 page with minimal margins
         const wrapper = document.createElement('div');
         wrapper.id = 'cleanPdfExportWrapper';
         wrapper.style.position = 'fixed';
         wrapper.style.top = '0';
         wrapper.style.left = '-9999px';
         wrapper.style.width = '794px';
+        wrapper.style.minHeight = '1122px';
         wrapper.style.backgroundColor = '#ffffff';
         wrapper.style.color = '#0f172a';
-        wrapper.style.padding = '25px 30px';
+        wrapper.style.padding = '20px';
         wrapper.style.boxSizing = 'border-box';
         wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-        wrapper.innerHTML = printableArea.innerHTML;
+        wrapper.innerHTML = '<div style="width: 100%; min-height: 1080px; border: 1px solid #cbd5e1; border-top: 5px solid #092B50; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff;">' + printableArea.innerHTML + '</div>';
         document.body.appendChild(wrapper);
+
+        const sheet = wrapper.firstElementChild;
+        if (sheet && sheet.lastElementChild) {
+            sheet.lastElementChild.style.marginTop = 'auto';
+            sheet.lastElementChild.style.paddingTop = '24px';
+            sheet.lastElementChild.style.borderTop = '1px solid #e2e8f0';
+        }
 
         // Force explicit table width and borders in the export wrapper
         wrapper.querySelectorAll('table').forEach(t => {
@@ -751,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (typeof html2pdf !== 'undefined') {
             const opt = {
-                margin:       [4, 4, 4, 4],
+                margin:       [0, 0, 0, 0],
                 filename:     filename,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { 

@@ -101,7 +101,7 @@ include __DIR__ . '/../../includes/header.php';
                     <div class="text-uppercase small fw-bold text-secondary mb-1">BILLED TO</div>
                     <div class="fw-bold text-dark fs-6"><?= e($invoice['company_name'] ?: $invoice['client_name']) ?></div>
                     <?php if (!empty($invoice['company_name']) && !empty($invoice['client_name'])): ?>
-                        <div class="small text-dark">Attn: <?= e($invoice['client_name']) ?></div>
+                        <div class="small text-dark">Name: <?= e($invoice['client_name']) ?></div>
                     <?php endif; ?>
                     <div class="small text-muted"><?= e($invoice['client_address']) ?></div>
                     <div class="small text-muted"><?= e($invoice['client_city']) ?>, <?= e($invoice['client_state']) ?></div>

@@ -133,7 +133,7 @@ include __DIR__ . '/../../includes/header.php';
                     <div class="text-uppercase small fw-bold text-secondary mb-1">PROPOSAL FOR</div>
                     <div class="fw-bold text-dark fs-6"><?= e($quotation['company_name'] ?: $quotation['client_name']) ?></div>
                     <?php if (!empty($quotation['company_name']) && !empty($quotation['client_name'])): ?>
-                        <div class="small text-dark">Attn: <?= e($quotation['client_name']) ?></div>
+                        <div class="small text-dark">Name: <?= e($quotation['client_name']) ?></div>
                     <?php endif; ?>
                     <div class="small text-muted"><?= e($quotation['client_address']) ?></div>
                     <div class="small text-muted"><?= e($quotation['client_city']) ?>, <?= e($quotation['client_state']) ?></div>
@@ -153,45 +153,46 @@ include __DIR__ . '/../../includes/header.php';
 
             <!-- Items Table -->
             <div class="mb-4">
-                <table class="table quotation-preview-table mb-0" id="quotationViewTable" style="width: 100%; border-collapse: collapse; border: 1.5px solid #cbd5e1;">
+                <table class="quotation-preview-table mb-0" id="quotationViewTable" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
                     <thead>
-                        <tr style="background-color: #092B50; color: #ffffff;">
-                            <th style="width: 6%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">#</th>
-                            <th style="width: 34%; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Module / Deliverable</th>
-                            <th style="width: 36%; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Scope & Description</th>
-                            <th style="width: 8%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Qty</th>
-                            <th style="width: 16%; text-align: right; padding: 10px 12px; font-size: 11px; font-weight: 700; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Amount (<?= CURRENCY_SYMBOL ?>)</th>
+                        <tr>
+                            <th style="width: 6%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">#</th>
+                            <th style="width: 34%; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Module / Deliverable</th>
+                            <th style="width: 36%; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Scope & Description</th>
+                            <th style="width: 8%; text-align: center; padding: 10px 8px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Qty</th>
+                            <th style="width: 16%; text-align: right; padding: 10px 12px; font-size: 11px; font-weight: 700; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; text-transform: uppercase; letter-spacing: 0.5px;">Amount (<?= CURRENCY_SYMBOL ?>)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($items as $idx => $it): ?>
-                            <tr style="background-color: <?= ($idx % 2 === 1) ? '#f8fafc' : '#ffffff' ?>;">
-                                <td style="text-align: center; padding: 10px 8px; border: 1px solid #cbd5e1; color: #64748b; font-size: 12px; font-weight: 600;"><?= $idx + 1 ?></td>
-                                <td style="padding: 10px 12px; border: 1px solid #cbd5e1; font-weight: 700; color: #092B50; font-size: 13px;"><?= e($it['module_name']) ?></td>
-                                <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #475569; font-size: 12px; line-height: 1.4;"><?= nl2br(e($it['description'])) ?></td>
-                                <td style="text-align: center; padding: 10px 8px; border: 1px solid #cbd5e1; color: #334155; font-size: 13px;"><?= (float)$it['quantity'] ?></td>
-                                <td style="text-align: right; padding: 10px 12px; border: 1px solid #cbd5e1; font-weight: 700; color: #0f172a; font-size: 13px;"><?= formatCurrency($it['total_price'], false) ?></td>
+                            <?php $rowBg = ($idx % 2 === 1) ? '#f8fafc' : '#ffffff'; ?>
+                            <tr>
+                                <td style="text-align: center; padding: 10px 8px; border: 1px solid #cbd5e1; background-color: <?= $rowBg ?>; color: #64748b; font-size: 12px; font-weight: 600;"><?= $idx + 1 ?></td>
+                                <td style="padding: 10px 12px; border: 1px solid #cbd5e1; background-color: <?= $rowBg ?>; font-weight: 700; color: #092B50; font-size: 13px;"><?= e($it['module_name']) ?></td>
+                                <td style="padding: 10px 12px; border: 1px solid #cbd5e1; background-color: <?= $rowBg ?>; color: #475569; font-size: 12px; line-height: 1.4;"><?= nl2br(e($it['description'])) ?></td>
+                                <td style="text-align: center; padding: 10px 8px; border: 1px solid #cbd5e1; background-color: <?= $rowBg ?>; color: #334155; font-size: 13px;"><?= (float)$it['quantity'] ?></td>
+                                <td style="text-align: right; padding: 10px 12px; border: 1px solid #cbd5e1; background-color: <?= $rowBg ?>; font-weight: 700; color: #0f172a; font-size: 13px;"><?= formatCurrency($it['total_price'], false) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                     <tfoot>
-                        <tr style="background-color: #f8fafc;">
-                            <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">Subtotal:</td>
-                            <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;"><?= formatCurrency($quotation['subtotal']) ?></td>
+                        <tr>
+                            <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #f8fafc; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">Subtotal:</td>
+                            <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;"><?= formatCurrency($quotation['subtotal']) ?></td>
                         </tr>
                         <?php if ($quotation['discount_amount'] > 0): ?>
-                            <tr style="background-color: #fff1f2;">
-                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">Discount (<?= (float)$quotation['discount_percent'] ?>%):</td>
-                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">- <?= formatCurrency($quotation['discount_amount']) ?></td>
+                            <tr>
+                                <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #fff1f2; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">Discount (<?= (float)$quotation['discount_percent'] ?>%):</td>
+                                <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #fff1f2; color: #e11d48; border: 1px solid #cbd5e1; font-size: 13px;">- <?= formatCurrency($quotation['discount_amount']) ?></td>
                             </tr>
                         <?php endif; ?>
-                        <tr style="background-color: #f8fafc;">
-                            <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">GST Tax (<?= (float)$quotation['tax_percent'] ?>%):</td>
-                            <td style="text-align: right; padding: 8px 12px; font-weight: 700; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;"><?= formatCurrency($quotation['tax_amount']) ?></td>
+                        <tr>
+                            <td colspan="4" style="text-align: right; padding: 8px 12px; font-weight: 600; background-color: #f8fafc; color: #475569; border: 1px solid #cbd5e1; font-size: 13px;">GST Tax (<?= (float)$quotation['tax_percent'] ?>%):</td>
+                            <td style="text-align: right; padding: 8px 12px; font-weight: 700; background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px;"><?= formatCurrency($quotation['tax_amount']) ?></td>
                         </tr>
-                        <tr style="background-color: #092B50; color: #ffffff;">
-                            <td colspan="4" style="text-align: right; padding: 10px 12px; font-weight: 800; border: 1px solid #092B50; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Grand Total:</td>
-                            <td style="text-align: right; padding: 10px 12px; font-weight: 800; border: 1px solid #092B50; font-size: 15px; color: #ffffff;"><?= formatCurrency($quotation['total_amount']) ?></td>
+                        <tr>
+                            <td colspan="4" style="text-align: right; padding: 10px 12px; font-weight: 800; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Grand Total:</td>
+                            <td style="text-align: right; padding: 10px 12px; font-weight: 800; background-color: #092B50; color: #ffffff; border: 1px solid #092B50; font-size: 15px;"><?= formatCurrency($quotation['total_amount']) ?></td>
                         </tr>
                     </tfoot>
                 </table>
@@ -239,20 +240,28 @@ function downloadViewPDF() {
     const filename = '<?= e($quotation['quotation_code']) ?>' + 
         '<?= !empty($quotation['company_name']) ? '_' . preg_replace('/[^a-zA-Z0-9_-]/', '_', $quotation['company_name']) : '' ?>.pdf';
 
-    // Create an un-scrolled A4 wrapper (794px width) to completely eliminate top/bottom whitespace & cutoff
+    // Create an un-scrolled A4 wrapper (794px x 1122px) to cover full A4 page with minimal margins
     const wrapper = document.createElement('div');
     wrapper.id = 'cleanPdfExportWrapper';
     wrapper.style.position = 'fixed';
     wrapper.style.top = '0';
     wrapper.style.left = '-9999px';
     wrapper.style.width = '794px';
+    wrapper.style.minHeight = '1122px';
     wrapper.style.backgroundColor = '#ffffff';
     wrapper.style.color = '#0f172a';
-    wrapper.style.padding = '25px 30px';
+    wrapper.style.padding = '20px';
     wrapper.style.boxSizing = 'border-box';
     wrapper.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-    wrapper.innerHTML = el.innerHTML;
+    wrapper.innerHTML = '<div style="width: 100%; min-height: 1080px; border: 1px solid #cbd5e1; border-top: 5px solid #092B50; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff;">' + el.innerHTML + '</div>';
     document.body.appendChild(wrapper);
+
+    const sheet = wrapper.firstElementChild;
+    if (sheet && sheet.lastElementChild) {
+        sheet.lastElementChild.style.marginTop = 'auto';
+        sheet.lastElementChild.style.paddingTop = '24px';
+        sheet.lastElementChild.style.borderTop = '1px solid #e2e8f0';
+    }
 
     // Force explicit table width and borders in the export wrapper
     wrapper.querySelectorAll('table').forEach(t => {
@@ -262,7 +271,7 @@ function downloadViewPDF() {
 
     if (typeof html2pdf !== 'undefined') {
         const opt = {
-            margin:       [4, 4, 4, 4],
+            margin:       [0, 0, 0, 0],
             filename:     filename,
             image:        { type: 'jpeg', quality: 0.98 },
             html2canvas:  { 
@@ -303,6 +312,45 @@ function downloadViewPDF() {
     }
 }
 </script>
+
+<style>
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+    html {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+    body {
+        margin: 0 !important;
+        padding: 6mm !important;
+        background: #ffffff !important;
+        width: 210mm !important;
+    }
+    #printableQuotation {
+        padding: 10mm 12mm !important;
+        min-height: 284mm !important;
+        border: 1px solid #cbd5e1 !important;
+        border-top: 5px solid #092B50 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    #printableQuotation > .row:last-child {
+        margin-top: auto !important;
+        padding-top: 24px !important;
+        border-top: 1px solid #e2e8f0;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+</style>
 
 <?php include __DIR__ . '/../../includes/footer.php'; ?>
 
