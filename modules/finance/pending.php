@@ -40,7 +40,7 @@ $sql = "SELECT i.*, c.company_name, c.client_name, c.phone as client_phone, c.em
         JOIN clients c ON i.client_id = c.id 
         LEFT JOIN projects p ON i.project_id = p.id 
         WHERE i.balance_amount > 0 AND i.status != 'Cancelled'
-        ORDER BY i.due_date ASC";
+        ORDER BY i.id DESC";
 
 $stmt = $db->query($sql);
 $unpaid = $stmt->fetchAll();
@@ -83,6 +83,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom align-middle">
                     <thead>
                         <tr>
+                            <th style="width: 60px; white-space: nowrap;">Sl. No.</th>
                             <th style="white-space: nowrap;">Invoice #</th>
                             <th>Client</th>
                             <th>Project</th>
@@ -96,12 +97,13 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($unpaid)): ?>
-                            <tr><td colspan="9" class="text-center py-5 text-muted">All invoices are settled! No pending balances.</td></tr>
+                            <tr><td colspan="10" class="text-center py-5 text-muted">All invoices are settled! No pending balances.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($unpaid as $inv): 
+                            <?php $slNo = 1; foreach ($unpaid as $inv): 
                                 $daysOverdue = (int)$inv['overdue_days'];
                             ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td style="white-space: nowrap;">
                                         <a href="invoice_view.php?id=<?= $inv['id'] ?>" class="fw-bold text-decoration-none" style="color: #2563EB;">
                                             <?= e($inv['invoice_code']) ?>

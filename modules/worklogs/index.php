@@ -165,6 +165,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Date</th>
                             <th>Employee</th>
                             <th>Project & Task</th>
@@ -179,10 +180,11 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($logs)): ?>
-                            <tr><td colspan="<?= $isAdmin ? 8 : 7 ?>" class="text-center py-4 text-muted">No work log records found.</td></tr>
+                            <tr><td colspan="<?= $isAdmin ? 9 : 8 ?>" class="text-center py-4 text-muted">No work log records found.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($logs as $wl): ?>
+                            <?php $slNo = 1; foreach ($logs as $wl): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="small fw-semibold"><?= formatDate($wl['work_date']) ?></td>
                                     <td>
                                         <div class="fw-bold small text-dark"><?= e($wl['employee_name']) ?></div>

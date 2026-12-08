@@ -151,6 +151,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Code</th>
                             <th>Company / Client Name</th>
                             <th>Contact Info</th>
@@ -165,14 +166,15 @@ include __DIR__ . '/../../includes/header.php';
                     <tbody>
                         <?php if (empty($clients)): ?>
                             <tr>
-                                <td colspan="9" class="text-center py-5 text-muted">
+                                <td colspan="10" class="text-center py-5 text-muted">
                                     <i data-lucide="users" style="width: 32px; height: 32px; margin-bottom: 0.5rem; opacity: 0.4;"></i>
                                     <div>No client records found.</div>
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($clients as $client): ?>
+                            <?php $slNo = 1; foreach ($clients as $client): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($client['client_code']) ?></td>
                                     <td>
                                         <div class="fw-bold">

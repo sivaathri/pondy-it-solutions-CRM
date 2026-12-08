@@ -251,6 +251,7 @@ include __DIR__ . '/../../includes/header.php';
                     <table class="table table-custom">
                         <thead>
                             <tr>
+                                <th style="width: 60px;">Sl. No.</th>
                                 <th>Project Code</th>
                                 <th>Project Name</th>
                                 <th>Client</th>
@@ -262,10 +263,11 @@ include __DIR__ . '/../../includes/header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($projectPersonDays as $p): 
+                            <?php $slP = 1; foreach ($projectPersonDays as $p): 
                                 $pDays = calculatePersonDays((float)$p['total_hours_worked']);
                             ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slP++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($p['project_code']) ?></td>
                                     <td>
                                         <a href="<?= getBaseUrl() ?>modules/projects/view.php?id=<?= $p['id'] ?>" class="fw-bold text-dark text-decoration-none hover-primary">
@@ -295,6 +297,7 @@ include __DIR__ . '/../../includes/header.php';
                     <table class="table table-custom">
                         <thead>
                             <tr>
+                                <th style="width: 60px;">Sl. No.</th>
                                 <th>Employee Name</th>
                                 <th>Active Working Days</th>
                                 <th>Total Working Hours</th>
@@ -305,11 +308,13 @@ include __DIR__ . '/../../includes/header.php';
                         <tbody>
                             <?php 
                             $totalAllHrs = array_sum(array_column($empEfforts, 'total_hrs')) ?: 1;
+                            $slE = 1;
                             foreach ($empEfforts as $ef): 
                                 $pct = round(((float)$ef['total_hrs'] / $totalAllHrs) * 100, 1);
                                 $pDays = calculatePersonDays((float)$ef['total_hrs']);
                             ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slE++ ?></td>
                                     <td class="fw-bold text-dark small"><?= e($ef['full_name']) ?></td>
                                     <td class="small fw-semibold text-secondary"><?= (int)$ef['active_days'] ?> days</td>
                                     <td class="small fw-bold text-primary"><?= (float)$ef['total_hrs'] ?> hrs</td>

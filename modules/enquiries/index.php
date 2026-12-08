@@ -152,6 +152,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Code</th>
                             <th>Project Title</th>
                             <th>Client / Contact</th>
@@ -166,14 +167,15 @@ include __DIR__ . '/../../includes/header.php';
                     <tbody>
                         <?php if (empty($enquiries)): ?>
                             <tr>
-                                <td colspan="9" class="text-center py-5 text-muted">
+                                <td colspan="10" class="text-center py-5 text-muted">
                                     <i data-lucide="inbox" style="width: 32px; height: 32px; opacity: 0.4;"></i>
                                     <div class="mt-2">No enquiry records found.</div>
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($enquiries as $enq): ?>
+                            <?php $slNo = 1; foreach ($enquiries as $enq): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($enq['enquiry_code']) ?></td>
                                     <td>
                                         <div class="fw-bold">

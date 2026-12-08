@@ -80,7 +80,7 @@ $sql = "SELECT p.*, c.company_name, c.client_name, pm.full_name as manager_name,
         LEFT JOIN clients c ON p.client_id = c.id 
         LEFT JOIN users pm ON p.project_manager_id = pm.id 
         WHERE {$whereClause}
-        ORDER BY p.project_code ASC, p.id ASC";
+        ORDER BY p.id DESC";
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
@@ -215,6 +215,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>#</th>
                             <th>Project Name</th>
                             <th>Client</th>
@@ -229,16 +230,17 @@ include __DIR__ . '/../../includes/header.php';
                     <tbody>
                         <?php if (empty($projects)): ?>
                             <tr>
-                                <td colspan="9" class="text-center py-5 text-muted">
+                                <td colspan="10" class="text-center py-5 text-muted">
                                     <i data-lucide="folder" style="width: 32px; height: 32px; opacity: 0.4;"></i>
                                     <div class="mt-2">No projects matching your filter.</div>
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($projects as $proj): 
+                            <?php $slNo = 1; foreach ($projects as $proj): 
                                 $prog = (int)$proj['progress'];
                             ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($proj['project_code']) ?></td>
                                     <td>
                                         <div class="fw-bold">

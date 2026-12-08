@@ -140,6 +140,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom align-middle">
                     <thead>
                         <tr>
+                            <th style="width: 60px; white-space: nowrap;">Sl. No.</th>
                             <th style="white-space: nowrap;">Invoice #</th>
                             <th>Client / Company</th>
                             <th>Project</th>
@@ -154,10 +155,11 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($invoices)): ?>
-                            <tr><td colspan="10" class="text-center py-5 text-muted">No invoices found.</td></tr>
+                            <tr><td colspan="11" class="text-center py-5 text-muted">No invoices found.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($invoices as $inv): ?>
+                            <?php $slNo = 1; foreach ($invoices as $inv): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td style="white-space: nowrap;">
                                         <a href="invoice_view.php?id=<?= $inv['id'] ?>" class="fw-bold text-decoration-none" style="color: #2563EB;">
                                             <?= e($inv['invoice_code']) ?>

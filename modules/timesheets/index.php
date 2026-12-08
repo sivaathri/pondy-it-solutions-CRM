@@ -193,6 +193,7 @@ include __DIR__ . '/../../includes/header.php';
                         <table class="table table-custom">
                             <thead>
                                 <tr>
+                                    <th style="width: 60px;">Sl. No.</th>
                                     <th>Employee</th>
                                     <th>Working Days</th>
                                     <th>Total Hours</th>
@@ -200,10 +201,11 @@ include __DIR__ . '/../../includes/header.php';
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($employeeTimesheets as $emp): 
+                                <?php $slEmp = 1; foreach ($employeeTimesheets as $emp): 
                                     $pDays = (float)$emp['total_person_days'] ?: calculatePersonDays((float)$emp['total_hours']);
                                 ?>
                                     <tr>
+                                        <td class="fw-semibold text-muted small"><?= $slEmp++ ?></td>
                                         <td>
                                             <div class="fw-bold text-dark small"><?= e($emp['full_name']) ?></div>
                                             <div class="small text-muted"><?= e($emp['designation']) ?></div>
@@ -229,6 +231,7 @@ include __DIR__ . '/../../includes/header.php';
                         <table class="table table-custom">
                             <thead>
                                 <tr>
+                                    <th style="width: 60px;">Sl. No.</th>
                                     <th>Project</th>
                                     <th>Est. Days</th>
                                     <th>Unique Working Days</th>
@@ -236,10 +239,11 @@ include __DIR__ . '/../../includes/header.php';
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($projectTimesheets as $proj): 
+                                <?php $slProj = 1; foreach ($projectTimesheets as $proj): 
                                     $pDays = (float)$proj['person_days'] ?: calculatePersonDays((float)$proj['total_hours']);
                                 ?>
                                     <tr>
+                                        <td class="fw-semibold text-muted small"><?= $slProj++ ?></td>
                                         <td>
                                             <a href="<?= getBaseUrl() ?>modules/projects/view.php?id=<?= $proj['id'] ?>" class="fw-bold text-dark text-decoration-none hover-primary small">
                                                 <?= e($proj['project_code']) ?> - <?= e($proj['project_name']) ?>
@@ -266,6 +270,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Date</th>
                             <th>Employee</th>
                             <th>Project</th>
@@ -277,10 +282,11 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($detailedLogs)): ?>
-                            <tr><td colspan="7" class="text-center py-4 text-muted">No approved timesheet entries for this period.</td></tr>
+                            <tr><td colspan="8" class="text-center py-4 text-muted">No approved timesheet entries for this period.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($detailedLogs as $d): ?>
+                            <?php $slLog = 1; foreach ($detailedLogs as $d): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slLog++ ?></td>
                                     <td class="small fw-semibold"><?= formatDate($d['work_date']) ?></td>
                                     <td class="small fw-bold text-dark"><?= e($d['full_name']) ?></td>
                                     <td class="small text-secondary"><?= e($d['project_code']) ?></td>

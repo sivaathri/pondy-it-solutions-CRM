@@ -211,6 +211,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom align-middle mb-0">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Code</th>
                             <th>Intern Name & College</th>
                             <th>Role / Domain</th>
@@ -224,13 +225,14 @@ include __DIR__ . '/../../includes/header.php';
                     <tbody>
                         <?php if (empty($interns)): ?>
                             <tr>
-                                <td colspan="8" class="text-center py-5 text-muted">
+                                <td colspan="9" class="text-center py-5 text-muted">
                                     No internship enrollments found. Click <strong>Add Intern</strong> to create a Free or Paid internship record.
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($interns as $row): ?>
+                            <?php $slNo = 1; foreach ($interns as $row): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-bold text-primary small"><?= e($row['intern_code']) ?></td>
                                     <td>
                                         <div class="fw-bold text-dark"><?= e($row['student_name']) ?></div>

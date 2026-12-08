@@ -141,6 +141,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Quotation #</th>
                             <th>Project Name</th>
                             <th>Client</th>
@@ -155,14 +156,15 @@ include __DIR__ . '/../../includes/header.php';
                     <tbody>
                         <?php if (empty($quotations)): ?>
                             <tr>
-                                <td colspan="9" class="text-center py-5 text-muted">
+                                <td colspan="10" class="text-center py-5 text-muted">
                                     <i data-lucide="file-question" style="width: 32px; height: 32px; opacity: 0.4;"></i>
                                     <div class="mt-2">No quotations created yet.</div>
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($quotations as $q): ?>
+                            <?php $slNo = 1; foreach ($quotations as $q): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td>
                                         <a href="view.php?id=<?= $q['id'] ?>" class="fw-bold text-decoration-none">
                                             <?= e($q['quotation_code']) ?>

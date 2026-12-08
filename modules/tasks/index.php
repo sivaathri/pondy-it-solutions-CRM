@@ -172,6 +172,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Code</th>
                             <th>Task Title</th>
                             <th>Project</th>
@@ -185,13 +186,14 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($tasks)): ?>
-                            <tr><td colspan="9" class="text-center py-4 text-muted">No tasks found matching criteria.</td></tr>
+                            <tr><td colspan="10" class="text-center py-4 text-muted">No tasks found matching criteria.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($tasks as $tsk): 
+                            <?php $slNo = 1; foreach ($tasks as $tsk): 
                                 $prog = (int)$tsk['completion_percentage'];
                                 $isOverdue = (!empty($tsk['due_date']) && strtotime($tsk['due_date']) < time() && $tsk['status'] !== 'Completed');
                             ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($tsk['task_code']) ?></td>
                                     <td>
                                         <div class="fw-bold">

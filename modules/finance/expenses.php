@@ -229,6 +229,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Code</th>
                             <th>Date</th>
                             <th>Category</th>
@@ -240,10 +241,11 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($expenses)): ?>
-                            <tr><td colspan="7" class="text-center py-5 text-muted">No expenses recorded yet.</td></tr>
+                            <tr><td colspan="8" class="text-center py-5 text-muted">No expenses recorded yet.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($expenses as $exp): ?>
+                            <?php $slNo = 1; foreach ($expenses as $exp): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($exp['expense_code']) ?></td>
                                     <td class="small text-secondary"><?= formatDate($exp['expense_date']) ?></td>
                                     <td><span class="badge bg-light text-dark border"><?= e($exp['category']) ?></span></td>

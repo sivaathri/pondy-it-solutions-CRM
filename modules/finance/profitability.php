@@ -32,7 +32,7 @@ $sql = "SELECT p.id, p.project_code, p.project_name, p.budget, p.status, c.compa
         LEFT JOIN invoices i ON p.id = i.project_id AND i.status != 'Cancelled'
         WHERE p.status != 'Cancelled'
         GROUP BY p.id
-        ORDER BY p.id ASC";
+        ORDER BY p.id DESC";
 
 $projects = $db->query($sql)->fetchAll();
 
@@ -110,6 +110,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Project</th>
                             <th>Client</th>
                             <th>Contract Value</th>
@@ -121,13 +122,14 @@ include __DIR__ . '/../../includes/header.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($projects as $pr): 
+                        <?php $slNo = 1; foreach ($projects as $pr): 
                             $rec = (float)$pr['total_received'];
                             $exp = (float)$pr['total_expenses'];
                             $profit = $rec - $exp;
                             $margin = $rec > 0 ? round(($profit / $rec) * 100, 1) : 0;
                         ?>
                             <tr>
+                                <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                 <td>
                                     <a href="<?= getBaseUrl() ?>modules/projects/view.php?id=<?= $pr['id'] ?>" class="fw-bold text-dark text-decoration-none hover-primary">
                                         <?= e($pr['project_code']) ?> - <?= e($pr['project_name']) ?>

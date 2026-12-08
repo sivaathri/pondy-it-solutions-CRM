@@ -57,7 +57,7 @@ $sql = "SELECT u.*, r.display_name as role_display,
         FROM users u 
         JOIN roles r ON u.role_id = r.id 
         WHERE {$whereClause}
-        ORDER BY u.id ASC";
+        ORDER BY u.id DESC";
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
@@ -137,6 +137,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Employee</th>
                             <th>Role & Department</th>
                             <th>Contact</th>
@@ -147,10 +148,11 @@ include __DIR__ . '/../../includes/header.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($team as $member): 
+                        <?php $slNo = 1; foreach ($team as $member): 
                             $personDays = calculatePersonDays((float)$member['month_hours']);
                         ?>
                             <tr>
+                                <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
                                         <div class="user-avatar-circle" style="width: 38px; height: 38px;">

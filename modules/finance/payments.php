@@ -244,6 +244,7 @@ include __DIR__ . '/../../includes/header.php';
                 <table class="table table-custom">
                     <thead>
                         <tr>
+                            <th style="width: 60px;">Sl. No.</th>
                             <th>Receipt #</th>
                             <th>Date</th>
                             <th>Client / Company</th>
@@ -256,10 +257,11 @@ include __DIR__ . '/../../includes/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($payments)): ?>
-                            <tr><td colspan="8" class="text-center py-5 text-muted">No payments recorded.</td></tr>
+                            <tr><td colspan="9" class="text-center py-5 text-muted">No payments recorded.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($payments as $pay): ?>
+                            <?php $slNo = 1; foreach ($payments as $pay): ?>
                                 <tr>
+                                    <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-bold small"><?= e($pay['payment_code']) ?></td>
                                     <td class="small text-secondary"><?= formatDate($pay['payment_date']) ?></td>
                                     <td>
