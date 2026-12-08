@@ -45,6 +45,8 @@ foreach ($projects as $pr) {
     $overallRevenue += (float)$pr['total_received'];
     $overallExpenses += (float)$pr['total_expenses'];
 }
+$projectsPage = paginateList($projects, 'page', 20);
+$projects = $projectsPage['items'];
 
 // Add general operational expenses not tied to a specific project
 $generalExpenses = (float)$db->query("SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE project_id IS NULL")->fetchColumn();
@@ -122,7 +124,7 @@ include __DIR__ . '/../../includes/header.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php $slNo = 1; foreach ($projects as $pr): 
+                        <?php $slNo = $projectsPage['start_sl']; foreach ($projects as $pr): 
                             $rec = (float)$pr['total_received'];
                             $exp = (float)$pr['total_expenses'];
                             $profit = $rec - $exp;
@@ -153,6 +155,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($projectsPage) ?>
         </div>
     </div>
 </main>

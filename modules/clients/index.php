@@ -66,7 +66,9 @@ $sql = "SELECT c.*,
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$clients = $stmt->fetchAll();
+$clientsAll = $stmt->fetchAll();
+$clientsPage = paginateList($clientsAll, 'page', 20);
+$clients = $clientsPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -145,7 +147,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Clients Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">All Clients (<?= count($clients) ?>)</h2>
+                <h2 class="content-card-title">All Clients (<?= $clientsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -172,7 +174,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($clients as $client): ?>
+                            <?php $slNo = $clientsPage['start_sl']; foreach ($clients as $client): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($client['client_code']) ?></td>
@@ -236,6 +238,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($clientsPage) ?>
         </div>
     </div>
 </main>

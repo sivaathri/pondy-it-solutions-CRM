@@ -103,7 +103,9 @@ if (!empty($where)) {
 $sql .= " ORDER BY id DESC";
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$interns = $stmt->fetchAll();
+$internsAll = $stmt->fetchAll();
+$internsPage = paginateList($internsAll, 'page', 20);
+$interns = $internsPage['items'];
 
 // Stats
 $stats = $db->query("SELECT 
@@ -205,7 +207,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Interns Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Internship Enrollments (<?= count($interns) ?>)</h2>
+                <h2 class="content-card-title">Internship Enrollments (<?= $internsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom align-middle mb-0">
@@ -230,7 +232,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($interns as $row): ?>
+                            <?php $slNo = $internsPage['start_sl']; foreach ($interns as $row): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-bold text-primary small"><?= e($row['intern_code']) ?></td>
@@ -283,6 +285,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($internsPage) ?>
         </div>
     </div>
 </main>

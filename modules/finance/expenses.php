@@ -94,7 +94,9 @@ $sql = "SELECT e.*, p.project_code, p.project_name, u.full_name as recorder_name
         LEFT JOIN users u ON e.created_by = u.id 
         ORDER BY e.expense_date DESC, e.id DESC";
 
-$expenses = $db->query($sql)->fetchAll();
+$expensesAll = $db->query($sql)->fetchAll();
+$expensesPage = paginateList($expensesAll, 'page', 20);
+$expenses = $expensesPage['items'];
 $projects = $db->query("SELECT id, project_code, project_name FROM projects ORDER BY project_code ASC")->fetchAll();
 
 include __DIR__ . '/../../includes/header.php';
@@ -223,7 +225,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Expenses Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Expense Transactions (<?= count($expenses) ?>)</h2>
+                <h2 class="content-card-title">Expense Transactions (<?= $expensesPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -243,7 +245,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($expenses)): ?>
                             <tr><td colspan="8" class="text-center py-5 text-muted">No expenses recorded yet.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($expenses as $exp): ?>
+                            <?php $slNo = $expensesPage['start_sl']; foreach ($expenses as $exp): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($exp['expense_code']) ?></td>
@@ -259,6 +261,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($expensesPage) ?>
         </div>
     </div>
 </main>

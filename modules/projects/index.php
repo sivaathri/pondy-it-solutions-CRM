@@ -84,7 +84,9 @@ $sql = "SELECT p.*, c.company_name, c.client_name, pm.full_name as manager_name,
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$projects = $stmt->fetchAll();
+$projectsAll = $stmt->fetchAll();
+$projectsPage = paginateList($projectsAll, 'page', 20);
+$projects = $projectsPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -209,7 +211,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Projects Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Projects List (<?= count($projects) ?>)</h2>
+                <h2 class="content-card-title">Projects List (<?= $projectsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -236,7 +238,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($projects as $proj): 
+                            <?php $slNo = $projectsPage['start_sl']; foreach ($projects as $proj): 
                                 $prog = (int)$proj['progress'];
                             ?>
                                 <tr>
@@ -286,6 +288,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($projectsPage) ?>
         </div>
     </div>
 </main>

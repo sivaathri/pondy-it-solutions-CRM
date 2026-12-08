@@ -61,7 +61,9 @@ $sql = "SELECT q.*, c.company_name, c.client_name as db_client_name, u.full_name
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$quotations = $stmt->fetchAll();
+$quotationsAll = $stmt->fetchAll();
+$quotationsPage = paginateList($quotationsAll, 'page', 20);
+$quotations = $quotationsPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -135,7 +137,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Quotations Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">All Quotations (<?= count($quotations) ?>)</h2>
+                <h2 class="content-card-title">All Quotations (<?= $quotationsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -162,7 +164,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($quotations as $q): ?>
+                            <?php $slNo = $quotationsPage['start_sl']; foreach ($quotations as $q): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td>
@@ -202,6 +204,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($quotationsPage) ?>
         </div>
     </div>
 </main>

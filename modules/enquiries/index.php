@@ -63,7 +63,9 @@ $sql = "SELECT e.*, c.company_name, c.client_name as db_client_name, u.full_name
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$enquiries = $stmt->fetchAll();
+$enquiriesAll = $stmt->fetchAll();
+$enquiriesPage = paginateList($enquiriesAll, 'page', 20);
+$enquiries = $enquiriesPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -146,7 +148,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Enquiries List Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">All Enquiries (<?= count($enquiries) ?>)</h2>
+                <h2 class="content-card-title">All Enquiries (<?= $enquiriesPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -173,7 +175,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($enquiries as $enq): ?>
+                            <?php $slNo = $enquiriesPage['start_sl']; foreach ($enquiries as $enq): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-semibold text-secondary small"><?= e($enq['enquiry_code']) ?></td>
@@ -221,6 +223,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($enquiriesPage) ?>
         </div>
     </div>
 </main>

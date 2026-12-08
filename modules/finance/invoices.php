@@ -63,7 +63,9 @@ $sql = "SELECT i.*, c.company_name, c.client_name, p.project_code, p.project_nam
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$invoices = $stmt->fetchAll();
+$invoicesAll = $stmt->fetchAll();
+$invoicesPage = paginateList($invoicesAll, 'page', 20);
+$invoices = $invoicesPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -134,7 +136,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Invoices Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Invoices (<?= count($invoices) ?>)</h2>
+                <h2 class="content-card-title">Invoices (<?= $invoicesPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom align-middle">
@@ -157,7 +159,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($invoices)): ?>
                             <tr><td colspan="11" class="text-center py-5 text-muted">No invoices found.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($invoices as $inv): ?>
+                            <?php $slNo = $invoicesPage['start_sl']; foreach ($invoices as $inv): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td style="white-space: nowrap;">
@@ -199,6 +201,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($invoicesPage) ?>
         </div>
     </div>
 </main>

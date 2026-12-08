@@ -276,3 +276,74 @@ function getFlash(): ?array {
     return null;
 }
 
+/**
+ * Reusable Table Pagination (20 rows per page)
+ */
+function paginateList(array $items, string $pageParam = 'page', int $perPage = 20): array {
+    $totalItems = count($items);
+    $totalPages = max(1, (int)ceil($totalItems / $perPage));
+    $currentPage = max(1, min($totalPages, (int)($_GET[$pageParam] ?? 1)));
+    $offset = ($currentPage - 1) * $perPage;
+    $sliced = array_slice($items, $offset, $perPage);
+
+    return [
+        'items'       => $sliced,
+        'start_sl'    => $offset + 1,
+        'page'        => $currentPage,
+        'total_pages' => $totalPages,
+        'total_items' => $totalItems,
+        'per_page'    => $perPage,
+        'page_param'  => $pageParam,
+    ];
+}
+
+function renderPagination(array $meta): string {
+    $totalItems = (int)($meta['total_items'] ?? 0);
+    if ($totalItems === 0) return '';
+
+    $currentPage = (int)($meta['page'] ?? 1);
+    $totalPages = (int)($meta['total_pages'] ?? 1);
+    $perPage = (int)($meta['per_page'] ?? 20);
+    $param = $meta['page_param'] ?? 'page';
+
+    $start = (($currentPage - 1) * $perPage) + 1;
+    $end = min($totalItems, $currentPage * $perPage);
+
+    $buildUrl = function (int $p) use ($param): string {
+        $q = $_GET;
+        $q[$param] = $p;
+        return '?' . http_build_query($q);
+    };
+
+    $html = '<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3 border-top bg-light rounded-bottom">';
+    $html .= '<div class="small text-muted">Showing <strong>' . $start . '</strong>&ndash;<strong>' . $end . '</strong> of <strong>' . $totalItems . '</strong> entries</div>';
+
+    if ($totalPages > 1) {
+        $html .= '<nav aria-label="Table pagination"><ul class="pagination pagination-sm mb-0">';
+        $prevDisabled = $currentPage <= 1 ? ' disabled' : '';
+        $html .= '<li class="page-item' . $prevDisabled . '"><a class="page-link" href="' . ($currentPage > 1 ? e($buildUrl($currentPage - 1)) : '#') . '">&laquo; Prev</a></li>';
+
+        $windowStart = max(1, $currentPage - 2);
+        $windowEnd = min($totalPages, $currentPage + 2);
+        if ($windowStart > 1) {
+            $html .= '<li class="page-item"><a class="page-link" href="' . e($buildUrl(1)) . '">1</a></li>';
+            if ($windowStart > 2) $html .= '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>';
+        }
+        for ($i = $windowStart; $i <= $windowEnd; $i++) {
+            $active = $i === $currentPage ? ' active' : '';
+            $html .= '<li class="page-item' . $active . '"><a class="page-link" href="' . e($buildUrl($i)) . '">' . $i . '</a></li>';
+        }
+        if ($windowEnd < $totalPages) {
+            if ($windowEnd < $totalPages - 1) $html .= '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>';
+            $html .= '<li class="page-item"><a class="page-link" href="' . e($buildUrl($totalPages)) . '">' . $totalPages . '</a></li>';
+        }
+
+        $nextDisabled = $currentPage >= $totalPages ? ' disabled' : '';
+        $html .= '<li class="page-item' . $nextDisabled . '"><a class="page-link" href="' . ($currentPage < $totalPages ? e($buildUrl($currentPage + 1)) : '#') . '">Next &raquo;</a></li>';
+        $html .= '</ul></nav>';
+    }
+
+    $html .= '</div>';
+    return $html;
+}
+

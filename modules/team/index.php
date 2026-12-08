@@ -61,7 +61,9 @@ $sql = "SELECT u.*, r.display_name as role_display,
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$team = $stmt->fetchAll();
+$teamAll = $stmt->fetchAll();
+$teamPage = paginateList($teamAll, 'page', 20);
+$team = $teamPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -131,7 +133,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Team Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">All Team Members (<?= count($team) ?>)</h2>
+                <h2 class="content-card-title">All Team Members (<?= $teamPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -148,7 +150,7 @@ include __DIR__ . '/../../includes/header.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php $slNo = 1; foreach ($team as $member): 
+                        <?php $slNo = $teamPage['start_sl']; foreach ($team as $member): 
                             $personDays = calculatePersonDays((float)$member['month_hours']);
                         ?>
                             <tr>
@@ -207,6 +209,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($teamPage) ?>
         </div>
     </div>
 </main>

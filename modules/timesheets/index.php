@@ -70,6 +70,8 @@ try {
     $stmtE->execute([$month, $year]);
     $employeeTimesheets = $stmtE->fetchAll();
 } catch (Exception $e) {}
+$empTimesheetPage = paginateList($employeeTimesheets, 'emp_page', 20);
+$employeeTimesheets = $empTimesheetPage['items'];
 
 // 2. Project-wise effort breakdown
 $projectTimesheets = [];
@@ -86,6 +88,8 @@ try {
     $stmtP = $db->query($sqlProj);
     $projectTimesheets = $stmtP->fetchAll();
 } catch (Exception $e) {}
+$projTimesheetPage = paginateList($projectTimesheets, 'proj_page', 20);
+$projectTimesheets = $projTimesheetPage['items'];
 
 // 3. Detailed line-by-line timesheet entries
 $detailedLogs = [];
@@ -96,11 +100,13 @@ try {
                 JOIN projects p ON t.project_id = p.id 
                 LEFT JOIN tasks tsk ON t.task_id = tsk.id 
                 WHERE {$whereClause}
-                ORDER BY t.work_date DESC, t.id DESC LIMIT 50";
+                ORDER BY t.work_date DESC, t.id DESC";
     $stmtL = $db->prepare($sqlLogs);
     $stmtL->execute($params);
     $detailedLogs = $stmtL->fetchAll();
 } catch (Exception $e) {}
+$detailedLogsPage = paginateList($detailedLogs, 'page', 20);
+$detailedLogs = $detailedLogsPage['items'];
 
 $allProjects = $db->query("SELECT id, project_code, project_name FROM projects ORDER BY project_code ASC")->fetchAll();
 $allEmployees = $db->query("SELECT id, full_name FROM users WHERE employment_status = 'Active' ORDER BY full_name ASC")->fetchAll();
@@ -201,7 +207,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php $slEmp = 1; foreach ($employeeTimesheets as $emp): 
+                                <?php $slEmp = $empTimesheetPage['start_sl']; foreach ($employeeTimesheets as $emp): 
                                     $pDays = (float)$emp['total_person_days'] ?: calculatePersonDays((float)$emp['total_hours']);
                                 ?>
                                     <tr>
@@ -218,6 +224,7 @@ include __DIR__ . '/../../includes/header.php';
                             </tbody>
                         </table>
                     </div>
+                    <?= renderPagination($empTimesheetPage) ?>
                 </div>
             </div>
 
@@ -239,7 +246,7 @@ include __DIR__ . '/../../includes/header.php';
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php $slProj = 1; foreach ($projectTimesheets as $proj): 
+                                <?php $slProj = $projTimesheetPage['start_sl']; foreach ($projectTimesheets as $proj): 
                                     $pDays = (float)$proj['person_days'] ?: calculatePersonDays((float)$proj['total_hours']);
                                 ?>
                                     <tr>
@@ -257,6 +264,7 @@ include __DIR__ . '/../../includes/header.php';
                             </tbody>
                         </table>
                     </div>
+                    <?= renderPagination($projTimesheetPage) ?>
                 </div>
             </div>
         </div>
@@ -264,7 +272,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Detailed Daily Timesheets Stream -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Detailed Timesheet Records (<?= count($detailedLogs) ?>)</h2>
+                <h2 class="content-card-title">Detailed Timesheet Records (<?= $detailedLogsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -284,7 +292,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($detailedLogs)): ?>
                             <tr><td colspan="8" class="text-center py-4 text-muted">No approved timesheet entries for this period.</td></tr>
                         <?php else: ?>
-                            <?php $slLog = 1; foreach ($detailedLogs as $d): ?>
+                            <?php $slLog = $detailedLogsPage['start_sl']; foreach ($detailedLogs as $d): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slLog++ ?></td>
                                     <td class="small fw-semibold"><?= formatDate($d['work_date']) ?></td>
@@ -300,6 +308,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($detailedLogsPage) ?>
         </div>
     </div>
 </main>

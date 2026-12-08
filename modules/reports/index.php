@@ -263,7 +263,10 @@ include __DIR__ . '/../../includes/header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php $slP = 1; foreach ($projectPersonDays as $p): 
+                            <?php
+                            $projDaysPage = paginateList($projectPersonDays, 'page', 20);
+                            $slP = $projDaysPage['start_sl'];
+                            foreach ($projDaysPage['items'] as $p):
                                 $pDays = calculatePersonDays((float)$p['total_hours_worked']);
                             ?>
                                 <tr>
@@ -285,6 +288,7 @@ include __DIR__ . '/../../includes/header.php';
                         </tbody>
                     </table>
                 </div>
+                <?= renderPagination($projDaysPage) ?>
             </div>
 
         <?php elseif ($reportType === 'team_workload'): ?>
@@ -308,8 +312,9 @@ include __DIR__ . '/../../includes/header.php';
                         <tbody>
                             <?php 
                             $totalAllHrs = array_sum(array_column($empEfforts, 'total_hrs')) ?: 1;
-                            $slE = 1;
-                            foreach ($empEfforts as $ef): 
+                            $empPage = paginateList($empEfforts, 'page', 20);
+                            $slE = $empPage['start_sl'];
+                            foreach ($empPage['items'] as $ef): 
                                 $pct = round(((float)$ef['total_hrs'] / $totalAllHrs) * 100, 1);
                                 $pDays = calculatePersonDays((float)$ef['total_hrs']);
                             ?>
@@ -332,6 +337,7 @@ include __DIR__ . '/../../includes/header.php';
                         </tbody>
                     </table>
                 </div>
+                <?= renderPagination($empPage) ?>
             </div>
 
         <?php elseif ($reportType === 'status'): ?>

@@ -43,7 +43,9 @@ $sql = "SELECT i.*, c.company_name, c.client_name, c.phone as client_phone, c.em
         ORDER BY i.id DESC";
 
 $stmt = $db->query($sql);
-$unpaid = $stmt->fetchAll();
+$unpaidAll = $stmt->fetchAll();
+$unpaidPage = paginateList($unpaidAll, 'page', 20);
+$unpaid = $unpaidPage['items'];
 
 include __DIR__ . '/../../includes/header.php';
 ?>
@@ -77,7 +79,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Unpaid Invoices Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Outstanding Invoices (<?= count($unpaid) ?>)</h2>
+                <h2 class="content-card-title">Outstanding Invoices (<?= $unpaidPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom align-middle">
@@ -99,7 +101,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($unpaid)): ?>
                             <tr><td colspan="10" class="text-center py-5 text-muted">All invoices are settled! No pending balances.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($unpaid as $inv): 
+                            <?php $slNo = $unpaidPage['start_sl']; foreach ($unpaid as $inv): 
                                 $daysOverdue = (int)$inv['overdue_days'];
                             ?>
                                 <tr>
@@ -142,6 +144,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($unpaidPage) ?>
         </div>
     </div>
 </main>

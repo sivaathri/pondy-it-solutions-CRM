@@ -81,7 +81,9 @@ $sql = "SELECT w.*, u.full_name as employee_name, p.project_name, p.project_code
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$logs = $stmt->fetchAll();
+$logsAll = $stmt->fetchAll();
+$logsPage = paginateList($logsAll, 'page', 20);
+$logs = $logsPage['items'];
 
 $allEmployees = $db->query("SELECT id, full_name FROM users WHERE employment_status = 'Active' ORDER BY full_name ASC")->fetchAll();
 $allProjects = $db->query("SELECT id, project_code, project_name FROM projects ORDER BY project_code ASC")->fetchAll();
@@ -159,7 +161,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Work Logs Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">Daily Work Log Submissions (<?= count($logs) ?>)</h2>
+                <h2 class="content-card-title">Daily Work Log Submissions (<?= $logsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -182,7 +184,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($logs)): ?>
                             <tr><td colspan="<?= $isAdmin ? 9 : 8 ?>" class="text-center py-4 text-muted">No work log records found.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($logs as $wl): ?>
+                            <?php $slNo = $logsPage['start_sl']; foreach ($logs as $wl): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="small fw-semibold"><?= formatDate($wl['work_date']) ?></td>
@@ -242,6 +244,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($logsPage) ?>
         </div>
     </div>
 </main>

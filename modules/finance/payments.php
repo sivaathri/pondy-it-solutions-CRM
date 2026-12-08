@@ -118,7 +118,9 @@ $sql = "SELECT p.*, c.company_name, c.client_name, pr.project_code, pr.project_n
         LEFT JOIN invoices i ON p.invoice_id = i.id 
         ORDER BY p.payment_date DESC, p.id DESC";
 
-$payments = $db->query($sql)->fetchAll();
+$paymentsAll = $db->query($sql)->fetchAll();
+$paymentsPage = paginateList($paymentsAll, 'page', 20);
+$payments = $paymentsPage['items'];
 
 // Invoices with pending balance for dropdown
 $unpaidInvoices = $db->query("SELECT id, invoice_code, client_id, project_id, grand_total, balance_amount FROM invoices WHERE balance_amount > 0 AND status != 'Cancelled' ORDER BY id DESC")->fetchAll();
@@ -238,7 +240,7 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Payments Table -->
         <div class="content-card">
             <div class="content-card-header">
-                <h2 class="content-card-title">All Receipts (<?= count($payments) ?>)</h2>
+                <h2 class="content-card-title">All Receipts (<?= $paymentsPage['total_items'] ?>)</h2>
             </div>
             <div class="table-responsive">
                 <table class="table table-custom">
@@ -259,7 +261,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($payments)): ?>
                             <tr><td colspan="9" class="text-center py-5 text-muted">No payments recorded.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($payments as $pay): ?>
+                            <?php $slNo = $paymentsPage['start_sl']; foreach ($payments as $pay): ?>
                                 <tr>
                                     <td class="fw-semibold text-muted small"><?= $slNo++ ?></td>
                                     <td class="fw-bold small"><?= e($pay['payment_code']) ?></td>
@@ -286,6 +288,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($paymentsPage) ?>
         </div>
     </div>
 </main>

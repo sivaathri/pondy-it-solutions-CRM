@@ -75,7 +75,9 @@ $sql = "SELECT t.*, p.project_name, p.project_code, u.full_name as assigned_name
 
 $stmt = $db->prepare($sql);
 $stmt->execute($params);
-$tasks = $stmt->fetchAll();
+$tasksAll = $stmt->fetchAll();
+$tasksPage = paginateList($tasksAll, 'page', 20);
+$tasks = $tasksPage['items'];
 
 // Projects and Employees for filters
 $allProjects = $db->query("SELECT id, project_code, project_name FROM projects ORDER BY project_code ASC")->fetchAll();
@@ -188,7 +190,7 @@ include __DIR__ . '/../../includes/header.php';
                         <?php if (empty($tasks)): ?>
                             <tr><td colspan="10" class="text-center py-4 text-muted">No tasks found matching criteria.</td></tr>
                         <?php else: ?>
-                            <?php $slNo = 1; foreach ($tasks as $tsk): 
+                            <?php $slNo = $tasksPage['start_sl']; foreach ($tasks as $tsk): 
                                 $prog = (int)$tsk['completion_percentage'];
                                 $isOverdue = (!empty($tsk['due_date']) && strtotime($tsk['due_date']) < time() && $tsk['status'] !== 'Completed');
                             ?>
@@ -248,6 +250,7 @@ include __DIR__ . '/../../includes/header.php';
                     </tbody>
                 </table>
             </div>
+            <?= renderPagination($tasksPage) ?>
         </div>
     </div>
 </main>
