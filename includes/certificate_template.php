@@ -70,8 +70,8 @@ $sigDataUri = getCertificateSignatureDataUri($db ?? getDBConnection());
     position: absolute;
     top: 0;
     left: 0;
-    width: 195px;
-    height: 195px;
+    width: 155px;
+    height: 155px;
     pointer-events: none;
     z-index: 1;
     background: linear-gradient(135deg, #092B50 0%, #092B50 32%, #d4af37 32%, #f3d478 37%, #b8860b 41%, transparent 41%);
@@ -81,8 +81,8 @@ $sigDataUri = getCertificateSignatureDataUri($db ?? getDBConnection());
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 195px;
-    height: 195px;
+    width: 155px;
+    height: 155px;
     pointer-events: none;
     z-index: 1;
     background: linear-gradient(315deg, #092B50 0%, #092B50 32%, #d4af37 32%, #f3d478 37%, #b8860b 41%, transparent 41%);
@@ -348,6 +348,7 @@ $sigDataUri = getCertificateSignatureDataUri($db ?? getDBConnection());
     justify-content: flex-end;
     gap: 16px;
     text-align: center;
+    padding-right: 78px;
 }
 
 .pits-cert-sign-block {
@@ -634,13 +635,19 @@ function downloadCertificatePDF() {
     }
 
     const wrapper = document.createElement('div');
-    wrapper.style.width = '1122px';
+    wrapper.style.width = '1123px';
     wrapper.style.height = '794px';
-    wrapper.style.backgroundColor = '#ffffff';
+    wrapper.style.margin = '0';
+    wrapper.style.padding = '0';
+    wrapper.style.backgroundColor = '#092B50';
     wrapper.innerHTML = canvas.outerHTML;
     const innerCanvas = wrapper.firstElementChild;
     if (innerCanvas) {
         innerCanvas.style.boxShadow = 'none';
+        innerCanvas.style.width = '100%';
+        innerCanvas.style.minWidth = '100%';
+        innerCanvas.style.height = '100%';
+        innerCanvas.style.margin = '0';
     }
 
     if (typeof html2pdf !== 'undefined') {
