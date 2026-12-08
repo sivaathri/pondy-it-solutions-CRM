@@ -20,7 +20,7 @@
 <script src="<?= getBaseUrl() ?>assets/js/html2pdf.bundle.min.js"></script>
 
 <!-- Global App Script -->
-<script src="<?= getBaseUrl() ?>assets/js/app.js"></script>
+<script src="<?= getBaseUrl() ?>assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../assets/js/app.js') ?: time() ?>"></script>
 
 </body>
 </html>

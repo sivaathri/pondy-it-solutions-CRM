@@ -70,7 +70,7 @@ if ($db && $currentUser) {
         <!-- TOP HEADER -->
         <header class="app-header">
             <div class="header-left">
-                <button class="btn btn-sm btn-light d-lg-none me-2" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
+                <button type="button" class="btn btn-sm btn-light d-lg-none me-2" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
                     <i data-lucide="menu"></i>
                 </button>
                 <div class="page-title-box">

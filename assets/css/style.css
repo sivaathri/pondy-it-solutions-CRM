@@ -1808,7 +1808,8 @@ html, body {
     }
 
     .app-sidebar.show {
-        transform: translateX(0);
+        transform: translateX(0) !important;
+        visibility: visible !important;
     }
 
     .app-container {

@@ -3,7 +3,7 @@
  * Responsive interactions, mobile drawer, touch enhancements
  */
 
-document.addEventListener('DOMContentLoaded', function () {
+function initPondyApp() {
     // 1. Initialize Lucide Icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
@@ -24,9 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // 2. Sidebar Mobile Drawer Toggle & Overlay
-    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
-    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    // 2. Sidebar Mobile Drawer Toggle & Overlay (Event Delegation for 100% reliability)
     const sidebar = document.querySelector('.app-sidebar');
     const overlay = document.getElementById('sidebarOverlay');
 
@@ -42,29 +40,23 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.classList.remove('sidebar-open');
     }
 
-    if (sidebarToggleBtn) {
-        sidebarToggleBtn.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('#sidebarToggleBtn')) {
+            e.preventDefault();
             e.stopPropagation();
             if (sidebar && sidebar.classList.contains('show')) {
                 closeSidebar();
             } else {
                 openSidebar();
             }
-        });
-    }
-
-    if (sidebarCloseBtn) {
-        sidebarCloseBtn.addEventListener('click', function (e) {
+            return;
+        }
+        if (e.target.closest('#sidebarCloseBtn') || e.target.closest('#sidebarOverlay')) {
+            e.preventDefault();
             e.stopPropagation();
             closeSidebar();
-        });
-    }
-
-    if (overlay) {
-        overlay.addEventListener('click', function () {
-            closeSidebar();
-        });
-    }
+        }
+    });
 
     // Auto-close sidebar on mobile when a non-dropdown nav link is clicked
     const directNavLinks = document.querySelectorAll('.app-sidebar .sidebar-nav > li:not(.has-submenu) > a, .app-sidebar .submenu-link');
@@ -174,7 +166,13 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     });
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPondyApp);
+} else {
+    initPondyApp();
+}
 
 /**
  * Toast Notification Helper
