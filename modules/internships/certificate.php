@@ -21,8 +21,17 @@ ensureTrainingTablesExist($db);
 
 $selectedId = (int)($_GET['id'] ?? 0);
 
-// Handle Certificate Issuance Save
+// Handle Signature Upload or Certificate Issuance Save
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    $postAction = $_POST['post_action'] ?? 'issue_certificate';
+
+    if ($postAction === 'upload_signature') {
+        $res = saveCertificateSignature($db, $_FILES['signature_image'] ?? []);
+        setFlash($res['success'] ? 'success' : 'danger', $res['message']);
+        header("Location: certificate.php" . ($selectedId > 0 ? "?id=" . $selectedId : ""));
+        exit;
+    }
+
     $internId = (int)($_POST['intern_id'] ?? 0);
     $certId = trim($_POST['certificate_id'] ?? '');
     $studentName = ucwords(trim($_POST['student_name'] ?? ''));
@@ -60,7 +69,7 @@ $defaultCertId = !empty($selected['certificate_id'])
 
 $certData = [
     'type'          => 'internship',
-    'student_name'  => $selected['student_name'] ?? 'Your Name',
+    'student_name'  => $selected['student_name'] ?? '  ',
     'title'         => $selected['role_title'] ?? 'Software Development Intern',
     'duration_text' => $selected['duration_text'] ?? '3 Months',
     'start_date'    => $selected['start_date'] ?? date('Y-m-d'),
@@ -147,6 +156,21 @@ include __DIR__ . '/../../includes/header.php';
                         </div>
                     <?php endif; ?>
                 </form>
+
+                <hr class="my-3">
+                <form method="POST" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="post_action" value="upload_signature">
+                    <div class="small fw-semibold text-secondary">
+                        <i data-lucide="pen-tool" style="width: 14px; height: 14px;"></i> Authorized Signatory Image (Saved in DB):
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <input type="file" name="signature_image" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control form-control-sm" style="max-width: 260px;" required>
+                        <button type="submit" class="btn btn-sm btn-light border fw-semibold">
+                            <i data-lucide="upload" style="width: 14px; height: 14px;"></i> Upload Signature
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 
@@ -166,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function syncCertificatePreview() {
-        const name = document.getElementById('inputCertName').value.trim() || 'Your Name';
+        const name = document.getElementById('inputCertName').value.trim() || '  ';
         const title = document.getElementById('inputCertTitle').value.trim() || 'Software Development Intern';
         const duration = document.getElementById('inputCertDuration').value.trim() || '3 Months';
         const start = formatCertDate(document.getElementById('inputCertStart').value);

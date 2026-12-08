@@ -49,6 +49,62 @@ function ensureTrainingTablesExist(?PDO $db): void {
         created_by INT DEFAULT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $db->exec("CREATE TABLE IF NOT EXISTS certificate_signatures (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        signatory_name VARCHAR(120) NOT NULL DEFAULT 'Authorized Signatory',
+        mime_type VARCHAR(60) NOT NULL,
+        image_data LONGBLOB NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+function saveCertificateSignature(?PDO $db, array $file): array {
+    if (!$db) {
+        return ['success' => false, 'message' => 'Database connection unavailable.'];
+    }
+    if (empty($file['tmp_name']) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        return ['success' => false, 'message' => 'Please select a valid signature image file.'];
+    }
+    if (($file['size'] ?? 0) > 2 * 1024 * 1024) {
+        return ['success' => false, 'message' => 'Signature image must be smaller than 2 MB.'];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']) ?: '';
+    $allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+    if (!in_array($mime, $allowed, true)) {
+        return ['success' => false, 'message' => 'Only PNG, JPG, WEBP, or GIF images are allowed.'];
+    }
+
+    $binary = file_get_contents($file['tmp_name']);
+    if ($binary === false || $binary === '') {
+        return ['success' => false, 'message' => 'Failed to read uploaded signature file.'];
+    }
+
+    $existingId = $db->query("SELECT id FROM certificate_signatures ORDER BY id DESC LIMIT 1")->fetchColumn();
+    if ($existingId) {
+        $stmt = $db->prepare("UPDATE certificate_signatures SET mime_type = ?, image_data = ? WHERE id = ?");
+        $stmt->execute([$mime, $binary, (int)$existingId]);
+    } else {
+        $stmt = $db->prepare("INSERT INTO certificate_signatures (signatory_name, mime_type, image_data) VALUES ('Authorized Signatory', ?, ?)");
+        $stmt->execute([$mime, $binary]);
+    }
+
+    return ['success' => true, 'message' => 'Authorized Signatory signature saved to database.'];
+}
+
+function getCertificateSignatureDataUri(?PDO $db): ?string {
+    if (!$db) return null;
+    try {
+        $stmt = $db->query("SELECT mime_type, image_data FROM certificate_signatures ORDER BY id DESC LIMIT 1");
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($row && !empty($row['image_data'])) {
+            $mime = $row['mime_type'] ?: 'image/png';
+            return 'data:' . $mime . ';base64,' . base64_encode($row['image_data']);
+        }
+    } catch (Exception $e) {}
+    return null;
 }
 
 function generateNextTrainingCode(PDO $db, string $table, string $column, string $prefix): string {

@@ -24,13 +24,14 @@ $defaultDesc = $certType === 'course'
     : 'During the internship, the <strong>candidate</strong> worked on real-time projects,<br>demonstrated technical skills, and showed a strong willingness to learn and contribute.';
 
 $certId = $certData['certificate_id'] ?? ($certType === 'course' ? 'PITS-CR-' . date('Y') . '-001' : 'PITS-IN-' . date('Y') . '-001');
-$studentName = ucwords(trim($certData['student_name'] ?? 'Your Name'));
+$studentName = ucwords(trim($certData['student_name'] ?? '  '));
 $programTitle = trim($certData['title'] ?? ($certType === 'course' ? 'Full Stack Web Development' : 'Software Development Intern'));
 $durationText = trim($certData['duration_text'] ?? '3 Months');
 $startFmt = !empty($certData['start_date']) ? date('d M Y', strtotime($certData['start_date'])) : '01 Jun ' . date('Y');
 $endFmt = !empty($certData['end_date']) ? date('d M Y', strtotime($certData['end_date'])) : '31 Aug ' . date('Y');
 $descHtml = !empty($certData['description']) ? nl2br(e($certData['description'])) : $defaultDesc;
 $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
+$sigDataUri = getCertificateSignatureDataUri($db ?? getDBConnection());
 ?>
 
 <style>
@@ -69,20 +70,22 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
     position: absolute;
     top: 0;
     left: 0;
-    width: 210px;
-    height: 180px;
+    width: 195px;
+    height: 195px;
     pointer-events: none;
     z-index: 1;
+    background: linear-gradient(135deg, #092B50 0%, #092B50 32%, #d4af37 32%, #f3d478 37%, #b8860b 41%, transparent 41%);
 }
 
 .pits-cert-corner-br {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 210px;
-    height: 180px;
+    width: 195px;
+    height: 195px;
     pointer-events: none;
     z-index: 1;
+    background: linear-gradient(315deg, #092B50 0%, #092B50 32%, #d4af37 32%, #f3d478 37%, #b8860b 41%, transparent 41%);
 }
 
 .pits-cert-watermark {
@@ -105,7 +108,7 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     text-align: center;
 }
 
@@ -114,7 +117,7 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
     align-items: center;
     justify-content: center;
     gap: 14px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .pits-cert-brand img {
@@ -159,7 +162,7 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
     justify-content: center;
     gap: 14px;
     width: 66%;
-    margin: 0 auto 10px;
+    margin: 0 auto 4px;
 }
 
 .pits-cert-divider-line {
@@ -204,39 +207,61 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
 }
 
 .pits-cert-ribbon {
-    position: relative;
-    background: linear-gradient(180deg, #0c3562 0%, #072240 100%);
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 440px;
+}
+
+.pits-cert-ribbon-cap-left {
+    width: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pits-cert-ribbon-cap-left .top-tri {
+    flex: 1;
+    border-top: 2px solid #d4af37;
+    background: linear-gradient(to top right, transparent 46%, #d4af37 47%, #d4af37 54%, #092B50 55%);
+}
+
+.pits-cert-ribbon-cap-left .bot-tri {
+    flex: 1;
+    border-bottom: 2px solid #d4af37;
+    background: linear-gradient(to bottom right, transparent 46%, #d4af37 47%, #d4af37 54%, #092B50 55%);
+}
+
+.pits-cert-ribbon-body {
+    flex: 1;
+    background: #092B50;
     color: #ffffff;
-    border: 2px solid #d4af37;
-    padding: 10px 44px;
+    border-top: 2px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+    padding: 10px 36px;
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.4px;
-    min-width: 430px;
-    box-shadow: 0 6px 16px rgba(9, 43, 80, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.pits-cert-ribbon::before,
-.pits-cert-ribbon::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 0;
-    height: 0;
-    border-style: solid;
+.pits-cert-ribbon-cap-right {
+    width: 18px;
+    display: flex;
+    flex-direction: column;
 }
 
-.pits-cert-ribbon::before {
-    left: -2px;
-    border-width: 24px 0 24px 16px;
-    border-color: transparent transparent transparent #ffffff;
+.pits-cert-ribbon-cap-right .top-tri {
+    flex: 1;
+    border-top: 2px solid #d4af37;
+    background: linear-gradient(to top left, transparent 46%, #d4af37 47%, #d4af37 54%, #092B50 55%);
 }
 
-.pits-cert-ribbon::after {
-    right: -2px;
-    border-width: 24px 16px 24px 0;
-    border-color: transparent #ffffff transparent transparent;
+.pits-cert-ribbon-cap-right .bot-tri {
+    flex: 1;
+    border-bottom: 2px solid #d4af37;
+    background: linear-gradient(to bottom left, transparent 46%, #d4af37 47%, #d4af37 54%, #092B50 55%);
 }
 
 .pits-cert-meta-row {
@@ -277,6 +302,7 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
     align-items: end;
     gap: 24px;
     padding-top: 6px;
+    margin-top: auto;
 }
 
 .pits-cert-footer-left {
@@ -343,41 +369,15 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
 
 <div class="cert-preview-viewport">
     <div class="pits-cert-canvas" id="certificatePrintableCanvas">
-        <!-- Top-Left Geometric Navy & Gold Corner -->
-        <svg class="pits-cert-corner-tl" viewBox="0 0 210 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="0,0 145,0 0,130" fill="#092B50"/>
-            <polygon points="105,0 165,0 0,148 0,94" fill="url(#goldGradTL)"/>
-            <polygon points="145,0 175,0 0,156 0,130" fill="#092B50" opacity="0.18"/>
-            <defs>
-                <linearGradient id="goldGradTL" x1="0" y1="0" x2="165" y2="148" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f3d478"/>
-                    <stop offset="50%" stop-color="#d4af37"/>
-                    <stop offset="100%" stop-color="#a87c1e"/>
-                </linearGradient>
-            </defs>
-        </svg>
-
-        <!-- Bottom-Right Geometric Navy & Gold Corner -->
-        <svg class="pits-cert-corner-br" viewBox="0 0 210 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="210,180 65,180 210,50" fill="#092B50"/>
-            <polygon points="105,180 45,180 210,32 210,86" fill="url(#goldGradBR)"/>
-            <defs>
-                <linearGradient id="goldGradBR" x1="210" y1="180" x2="45" y2="32" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f3d478"/>
-                    <stop offset="50%" stop-color="#d4af37"/>
-                    <stop offset="100%" stop-color="#a87c1e"/>
-                </linearGradient>
-            </defs>
-        </svg>
-
-        <!-- Subtle Right-Side Watermark -->
-        <img src="<?= getBaseUrl() ?>assets/images/logo.png" alt="" class="pits-cert-watermark" onerror="this.style.display='none'">
+        <!-- Top-Left & Bottom-Right Geometric Navy & Gold Corners -->
+        <div class="pits-cert-corner-tl"></div>
+        <div class="pits-cert-corner-br"></div>
 
         <div class="pits-cert-content">
             <!-- Header Brand -->
             <div>
                 <div class="pits-cert-brand">
-                    <img src="<?= getBaseUrl() ?>assets/images/logo.png" alt="Pondy IT Solutions" style="height: 70px; width: auto;" onerror="this.style.display='none'">
+                    <img src="<?= getBaseUrl() ?>assets/images/cert-logo-hd.png" alt="Pondy IT Solutions" style="height: 82px; width: auto; image-rendering: -webkit-optimize-contrast;" onerror="this.style.display='none'">
                 </div>
 
                 <div class="pits-cert-title" id="certTitleDisplay"><?= e($certHeading) ?></div>
@@ -411,7 +411,19 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
                         <ellipse cx="16" cy="11" rx="5" ry="2.8" transform="rotate(35 16 11)" fill="#d4af37"/>
                     </svg>
 
-                    <div class="pits-cert-ribbon" id="certProgramDisplay"><?= e($programTitle) ?></div>
+                    <div class="pits-cert-ribbon">
+                        <div class="pits-cert-ribbon-cap-left">
+                            <div class="top-tri"></div>
+                            <div class="bot-tri"></div>
+                        </div>
+                        <div class="pits-cert-ribbon-body">
+                            <span id="certProgramDisplay"><?= e($programTitle) ?></span>
+                        </div>
+                        <div class="pits-cert-ribbon-cap-right">
+                            <div class="top-tri"></div>
+                            <div class="bot-tri"></div>
+                        </div>
+                    </div>
 
                     <!-- Right Laurel -->
                     <svg width="36" height="58" viewBox="0 0 36 58" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -465,38 +477,42 @@ $verifyUrl = 'https://verify.pondyitsolutions.com/?id=' . urlencode($certId);
 
                 <!-- Center: Gold Seal & Navy Ribbons -->
                 <div class="pits-cert-footer-center">
-                    <svg width="110" height="122" viewBox="0 0 110 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Ribbon Tails -->
-                        <polygon points="36,78 22,118 37,108 48,118 54,84" fill="#092B50"/>
-                        <polygon points="74,78 88,118 73,108 62,118 56,84" fill="#092B50"/>
-                        <!-- Outer Gold Seal -->
-                        <circle cx="55" cy="48" r="40" fill="url(#sealGoldOuter)" stroke="#b8860b" stroke-width="2"/>
-                        <circle cx="55" cy="48" r="33" fill="url(#sealGoldInner)" stroke="#9a6b10" stroke-width="1.2"/>
-                        <!-- Monogram PITS inside seal -->
-                        <path d="M45 34L55 28L65 34V48L55 54L45 48V34Z" stroke="#092B50" stroke-width="3" fill="none"/>
-                        <path d="M51 35V59M59 31V53" stroke="#092B50" stroke-width="2.8" stroke-linecap="round"/>
-                        <defs>
-                            <radialGradient id="sealGoldOuter" cx="50%" cy="40%" r="60%">
-                                <stop offset="0%" stop-color="#f8e18e"/>
-                                <stop offset="65%" stop-color="#d4af37"/>
-                                <stop offset="100%" stop-color="#9e7216"/>
-                            </radialGradient>
-                            <radialGradient id="sealGoldInner" cx="45%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#fff0b3"/>
-                                <stop offset="70%" stop-color="#e0b843"/>
-                                <stop offset="100%" stop-color="#b8860b"/>
-                            </radialGradient>
-                        </defs>
-                    </svg>
+                    <div style="position: relative; width: 110px; height: 122px;">
+                        <svg width="110" height="122" viewBox="0 0 110 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ribbon Tails -->
+                            <polygon points="36,78 22,118 37,108 48,118 54,84" fill="#092B50"/>
+                            <polygon points="74,78 88,118 73,108 62,118 56,84" fill="#092B50"/>
+                            <!-- Outer Gold Seal -->
+                            <circle cx="55" cy="48" r="40" fill="url(#sealGoldOuter)" stroke="#b8860b" stroke-width="2"/>
+                            <circle cx="55" cy="48" r="33" fill="url(#sealGoldInner)" stroke="#9a6b10" stroke-width="1.2"/>
+                            <defs>
+                                <radialGradient id="sealGoldOuter" cx="50%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#f8e18e"/>
+                                    <stop offset="65%" stop-color="#d4af37"/>
+                                    <stop offset="100%" stop-color="#9e7216"/>
+                                </radialGradient>
+                                <radialGradient id="sealGoldInner" cx="45%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#fff0b3"/>
+                                    <stop offset="70%" stop-color="#e0b843"/>
+                                    <stop offset="100%" stop-color="#b8860b"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                        <img src="<?= getBaseUrl() ?>assets/images/seal-logo.jpg" alt="Pondy IT Solutions" style="position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; object-fit: contain; mix-blend-mode: multiply;">
+                    </div>
                 </div>
 
                 <!-- Right: Signature -->
                 <div class="pits-cert-footer-right">
                     <div class="pits-cert-vdivider"></div>
                     <div class="pits-cert-sign-block">
-                        <svg width="140" height="44" viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: -4px;">
-                            <path d="M18 32C28 10 48 6 42 26C38 38 56 14 68 18C76 21 68 33 80 28C92 23 108 18 124 22" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                        <?php if (!empty($sigDataUri)): ?>
+                            <img src="<?= $sigDataUri ?>" alt="Authorized Signatory Signature" style="max-height: 54px; max-width: 190px; width: auto; object-fit: contain; display: block; margin: 0 auto 2px;">
+                        <?php else: ?>
+                            <svg width="140" height="44" viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: -4px;">
+                                <path d="M18 32C28 10 48 6 42 26C38 38 56 14 68 18C76 21 68 33 80 28C92 23 108 18 124 22" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        <?php endif; ?>
                         <div class="pits-cert-sign-title">Authorized Signatory</div>
                         <div class="pits-cert-sign-org">Pondy IT Solutions</div>
                     </div>
@@ -632,7 +648,7 @@ function downloadCertificatePDF() {
             margin:       [0, 0, 0, 0],
             filename:     filename,
             image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, scrollY: 0, scrollX: 0, useCORS: true, logging: false },
+            html2canvas:  { scale: 3, scrollY: 0, scrollX: 0, useCORS: true, logging: false },
             jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
         };
         html2pdf().set(opt).from(wrapper).save().then(function() {
