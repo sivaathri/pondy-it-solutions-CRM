@@ -48,7 +48,15 @@ $activeSub = $activeSub ?? '';
                 </a>
             </li>
 
-            <!-- 4. Quotations -->
+            <!-- 4. Follow-ups & Reminders -->
+            <li class="nav-item">
+                <a href="<?= getBaseUrl() ?>modules/followups/index.php" class="nav-link-custom <?= $activeMenu === 'followups' ? 'active' : '' ?>">
+                    <i data-lucide="bell-ring" class="nav-icon"></i>
+                    <span>Follow-ups & Reminders</span>
+                </a>
+            </li>
+
+            <!-- 5. Quotations -->
             <li class="nav-item">
                 <a href="<?= getBaseUrl() ?>modules/quotations/index.php" class="nav-link-custom <?= $activeMenu === 'quotations' ? 'active' : '' ?>">
                     <i data-lucide="file-text" class="nav-icon"></i>
